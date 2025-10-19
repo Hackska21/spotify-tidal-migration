@@ -63,7 +63,7 @@ class TidalService(MusicServiceSyncInterface):
             Only log if a request is triggered
         :return:
         """
-        if self.session is None:
+        if self._session is None:
             self._session = self.login()
         return self._session
 
@@ -165,17 +165,9 @@ class TidalService(MusicServiceSyncInterface):
             all_tracks.extend(tracks)
         return [self._parse_tracks(x) for x in all_tracks]
 
+    def add_favorites(self, tracks_ids: List[str]):
+        for track_id in tracks_ids:
+            self.session.user.favorites.add_track(track_id)
+
     def add_track_to_playlist(self):
         raise NotImplemented
-
-
-if __name__ == '__main__':
-    service = TidalService(tidal_username, tidal_id)
-    # playlist = service.get_all_playlist()[0]
-    # pprint(playlist)
-    # pprint(service.get_tracks_for_playlist(playlist_id=playlist.uuid)[0].name)
-
-    favs = service.get_favorites()
-    # favs = load_from_pickle('tidal_favs')
-    pprint(len(favs))
-    dump_to_pickle('tidal_favs', favs)

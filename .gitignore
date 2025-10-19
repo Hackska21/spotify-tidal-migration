@@ -1,8 +1,3 @@
-secrets.py
-venv/
-.DS_Store
 *.pyc
-/user_data/
-/tidal_session_*
-/.cache-*
-/.idea/
+*.pickle
+log_errors_match
